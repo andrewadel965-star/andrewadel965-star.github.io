@@ -47,8 +47,8 @@ img{max-width:100%}
 .rail a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .rail a.on{background:var(--or)}
 [data-tab][hidden]{display:none}
-.tabs{min-height:60vh}
-.show{position:relative;padding-block:28px 36px;overflow-x:clip}
+.tabs{min-height:0}
+.show{position:relative;padding-block:28px 8px;overflow-x:clip}
 .show-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .stage{position:relative;height:clamp(320px,92vw,580px);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .stage.drag{cursor:grabbing}
@@ -107,7 +107,7 @@ img{max-width:100%}
 .list .it{padding:11px 0}
 .list .it h3{font:500 17px 'Readex Pro',sans-serif}
 .list .it .pr{font-size:20px}
-.foot{margin-top:40px;background:rgba(6,22,27,.85);padding-block:34px calc(34px + env(safe-area-inset-bottom,0px))}
+.foot{margin-top:24px;background:rgba(6,22,27,.85);padding-block:34px calc(34px + env(safe-area-inset-bottom,0px))}
 .foot h2{font-size:28px;margin-bottom:14px}
 .br{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:0 0 22px;padding:0;list-style:none}
 .br li{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
