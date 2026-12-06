@@ -98,7 +98,7 @@ function section(c){
 
 function render(){
  const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';
- $('#langBtn').textContent=t().lang;$('#coverTitle').textContent=t().cover;$('#coverSub').textContent=t().coverSub;$('#coverCta').textContent=t().cta;
+ $('#langBtn').textContent=t().lang;$('#coverTitle').textContent=t().cover;$('#coverCta').textContent=t().cta;
  $('#hint').textContent=t().hint;$('#brTitle').textContent=t().br;$('#vat').textContent=t().vat;
  $('#rail').innerHTML=`<a href="#offers" data-r="offers">${esc(t().offers)}</a>`+D.cats.filter(c=>c.id!=='offers').map(c=>`<a href="#${c.id}" data-r="${c.id}">${esc(nm(c))}</a>`).join('');
  $('#strip').innerHTML=OF.map((it,i)=>`<button type="button" role="tab" data-i="${i}"><img src="${esc(it.th)}" alt="" loading="lazy"><span>${esc(nm(it).replace(/^صينية /,'').replace(/ tray$/,''))}</span><b class="num">${money(it.p)}</b></button>`).join('');
