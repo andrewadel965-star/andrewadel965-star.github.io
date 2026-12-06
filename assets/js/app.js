@@ -73,7 +73,7 @@ $('#info').addEventListener('click',e=>{if(e.target.closest('[data-open]'))openD
 
 /* ---------- detail ---------- */
 const ov=$('#ov'),ds=Stage($('#dStage'));let di=null,lastF=null;
-function fillD(dir){const it=OF[di];ds.set(it,dir);$('#dInfo').innerHTML=infoHTML(it,true);$('#dCount').textContent=`${di+1} ${t().of} ${OF.length}`;$('#dHint').textContent=t().hint}
+function fillD(dir){const it=OF[di];ds.set(it,dir);$('#dInfo').innerHTML=infoHTML(it,true);$('#dCount').textContent=`${di+1} ${t().of} ${OF.length}`}
 function openD(i){lastF=document.activeElement;di=i;ov.classList.add('open');document.body.style.overflow='hidden';ov.scrollTop=0;fillD(0);
  if(!RM)ov.animate([{opacity:0},{opacity:1}],{duration:220});$('#dClose').focus({preventScroll:true})}
 function closeD(){const done=()=>{ov.classList.remove('open');document.body.style.overflow='';di=null;if(lastF)lastF.focus({preventScroll:true})};if(RM)return done();ov.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=done}
@@ -102,7 +102,7 @@ function section(c){
 function render(){
  const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';
  $('#langBtn').textContent=t().lang;$('#coverTitle').textContent=t().cover;$('#coverCta').textContent=t().cta;
- $('#hint').textContent=t().hint;$('#brTitle').textContent=t().br;$('#vat').textContent=t().vat;
+ $('#brTitle').textContent=t().br;$('#vat').textContent=t().vat;
  $('#rail').innerHTML=`<a href="#offers" data-r="offers">${esc(t().offers)}</a>`+D.cats.filter(c=>c.id!=='offers').map(c=>`<a href="#${c.id}" data-r="${c.id}">${esc(nm(c))}</a>`).join('');
  $('#strip').innerHTML=OF.map((it,i)=>`<button type="button" role="tab" data-i="${i}"><img src="${esc(it.th)}" alt="" loading="lazy"><span>${esc(nm(it).replace(/^صينية /,'').replace(/ tray$/,''))}</span><b class="num">${money(it.p)}</b></button>`).join('');
  $('#secs').innerHTML=D.cats.filter(c=>c.id!=='offers').map(section).join('');
