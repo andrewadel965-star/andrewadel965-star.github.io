@@ -3,9 +3,9 @@
 {
 const D=window.SZ,$=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={
- ar:{cover:"عروض الصواني",coverSub:"12 صنية بصورها الحقيقية. اختار صنية، ولفّها بصباعك وشوفها من كل ناحية.",cta:"اتفرج على العروض",price:"السعر",cur:"ج.م",kg:n=>`حوالي ${n} كيلو سي فود`,inside:"الصنية فيها",hint:"اسحب الصنية بصباعك عشان تلفّها",open:"شوف الصنية بالتفصيل",zoom:"قرّب على الأكل",off:n=>`خصم ${n}%`,service:"يضاف 12% خدمة داخل الصالة",vat:"الأسعار شاملة ضريبة القيمة المضافة",br:"فروعنا",lang:"EN",kgU:"ك",of:"من",offers:"العروض",
+ ar:{cover:"عروض الصواني",coverSub:"12 صنية بصورها الحقيقية. اختار صنية، ولفّها بصباعك وشوفها من كل ناحية.",cta:"اتفرج على العروض",price:"السعر",cur:"ج.م",kg:n=>`حوالي ${n} كيلو سي فود`,inside:"الصنية فيها",hint:"اسحب الصنية بصباعك عشان تلفّها",open:"شوف الصنية بالتفصيل",zoom:"قرّب على الأكل",off:n=>`خصم ${n}%`,service:"يضاف 12% خدمة داخل الصالة",vat:"الأسعار شاملة ضريبة القيمة المضافة",br:"فروعنا",lang:"EN",kgU:"ك",of:"من",offers:"العروض",serves:s=>`تكفي ${s} أفراد`,until:d=>`العرض لحد ${d}`,map:"افتح على الخريطة",
   leads:{mini:"صواني على قد فردين، معاها شرمب شوت وأرز.",trays:"كل الصواني معاها أرز صيادية.",tagines:"",rice:"",sand:""}},
- en:{cover:"Tray offers",coverSub:"12 trays, real photos. Pick one, then spin it with your finger and see it from every side.",cta:"See the offers",price:"Price",cur:"EGP",kg:n=>`About ${n} kg of seafood`,inside:"On this tray",hint:"Drag the tray to spin it",open:"Open this tray",zoom:"Get a close-up",off:n=>`${n}% off`,service:"12% service added for dine-in",vat:"Prices include VAT",br:"Our branches",lang:"ع",kgU:"kg",of:"of",offers:"Offers",
+ en:{cover:"Tray offers",coverSub:"12 trays, real photos. Pick one, then spin it with your finger and see it from every side.",cta:"See the offers",price:"Price",cur:"EGP",kg:n=>`About ${n} kg of seafood`,inside:"On this tray",hint:"Drag the tray to spin it",open:"Open this tray",zoom:"Get a close-up",off:n=>`${n}% off`,service:"12% service added for dine-in",vat:"Prices include VAT",br:"Our branches",lang:"ع",kgU:"kg",of:"of",offers:"Offers",serves:s=>`Serves ${s}`,until:d=>`Offer ends ${d}`,map:"Open in Maps",
   leads:{mini:"Trays for two, with a shrimp shot and rice.",trays:"Every tray comes with sayadeya rice."}}
 };
 let L='ar';try{L=localStorage.getItem('sz-lang')||'ar'}catch(e){}
@@ -14,7 +14,10 @@ const money=p=>p.toLocaleString('en-US');
 const FR={.25:'¼',.5:'½',.75:'¾'};
 const qty=(q,u)=>{if(!q)return'';if(u==='p')return'×'+q;const w=Math.floor(q),f=FR[+(q-w).toFixed(2)]||'';return(w?w:'')+f+' '+t().kgU};
 const kgOf=it=>it.x?it.x.reduce((s,c)=>s+(c[2]==='k'&&c[0]!=='ri'?c[1]:0),0):0;
-const OF=D.items.offers;
+const today=(()=>{const n=new Date();return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate()})();
+const ymd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?+m[1]*10000+ +m[2]*100+ +m[3]:0};
+const OF=D.items.offers.filter(it=>!it.until||ymd(it.until)>=today); /* expired offers hide themselves */
+const dateTxt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString(L==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'long'})};
 
 /* ---------- the 3D tray ---------- */
 function trayHTML(it){
@@ -53,7 +56,7 @@ function chips(it){return `<ul class="chips">${it.x.map(x=>{const g=D.ing[x[0]];
 function infoHTML(it,full){
  const k=kgOf(it);
  return `<h2 class="banner" ${full?'id="dName"':''}>${esc(nm(it))}</h2>
- <div class="row1"><div class="meta">${k?t().kg(+k.toFixed(2)):''}${it.off?`<span class="tag">${t().off(it.off)}</span>`:''}<br>${t().service}</div>${stamp(it.p)}</div>
+ <div class="row1"><div class="meta">${it.serves?`<span class="serves">${esc(t().serves(it.serves))}</span><br>`:''}${k?t().kg(+k.toFixed(2)):''}${it.off?`<span class="tag">${t().off(it.off)}</span>`:''}<br>${t().service}${it.until&&ymd(it.until)?`<span class="until">${esc(t().until(dateTxt(it.until)))}</span>`:''}</div>${stamp(it.p)}</div>
  ${chips(it)}
  <div class="btns">${full?`<button class="btn" type="button" data-zoom>${t().zoom}</button>`:`<button class="btn" type="button" data-open>${t().open}</button>`}</div>`;
 }
@@ -103,7 +106,7 @@ function render(){
  $('#rail').innerHTML=`<a href="#offers" data-r="offers">${esc(t().offers)}</a>`+D.cats.filter(c=>c.id!=='offers').map(c=>`<a href="#${c.id}" data-r="${c.id}">${esc(nm(c))}</a>`).join('');
  $('#strip').innerHTML=OF.map((it,i)=>`<button type="button" role="tab" data-i="${i}"><img src="${esc(it.th)}" alt="" loading="lazy"><span>${esc(nm(it).replace(/^صينية /,'').replace(/ tray$/,''))}</span><b class="num">${money(it.p)}</b></button>`).join('');
  $('#secs').innerHTML=D.cats.filter(c=>c.id!=='offers').map(section).join('');
- $('#br').innerHTML=D.branches.map(b=>`<li><b>${esc(L==='ar'?b[0]:b[1])}</b><span>${esc(L==='ar'?b[2]:b[3])}</span></li>`).join('');
+ $('#br').innerHTML=D.branches.map(b=>`<li><b>${esc(L==='ar'?b[0]:b[1])}</b><span>${esc(L==='ar'?b[2]:b[3])}</span>${b[4]?`<span class="hrs">${esc(L==='ar'?b[4]:(b[5]||b[4]))}</span>`:''}${/^https:\/\/(maps\.app\.goo\.gl|www\.google\.com\/maps|goo\.gl\/maps)\//.test(b[6]||'')?`<a href="${esc(b[6])}" rel="noopener noreferrer">${t().map}</a>`:''}</li>`).join('');
  showOffer(ti,0);if(di!=null)fillD(0);setTab(tab,false);
 }
 $('#langBtn').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('sz-lang',L)}catch(e){}render()});

@@ -1,7 +1,9 @@
 /* Shrimp Zone menu data.
    To add a photo: put the file in img/ and set img:"img/name.webp" on the item.
    Tray items: [ingredient key, quantity, unit]  unit: "k" = kg, "p" = pieces, "" = none.
-   Prices in EGP, VAT included. */
+   Prices in EGP, VAT included.
+   Optional on an offer: serves:"4-6" (people), until:"2026-12-31" (the offer hides itself after this day).
+   Optional on a branch, after the address: hours Arabic, hours English, Google Maps link. */
 window.SZ = {
 ing: {
   bf:{ar:"جمبري بترفلاي",en:"Butterfly shrimp",ph:"img/i-bf.webp",i:"shrimp",c:"#EFA23F"},

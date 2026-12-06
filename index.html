@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/readex-pro-arabic-400-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="img/chef.jpg">
+<link rel="preload" as="image" href="img/chef.webp" imagesrcset="img/chef-900.webp 900w, img/chef.webp 1300w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
@@ -31,8 +31,9 @@
  </div>
 </header>
 
+<main id="main">
 <section class="cover" id="cover">
- <img src="img/chef.jpg" alt="" width="1300" height="1279" fetchpriority="high">
+ <img src="img/chef.webp" srcset="img/chef-900.webp 900w, img/chef.webp 1300w" sizes="100vw" alt="" width="1300" height="1279" fetchpriority="high">
  <div class="wrap">
   <h1 class="banner" id="coverTitle">عروض الصواني</h1>
   <a class="cta" href="#offers" id="coverCta">اتفرج على العروض</a>
@@ -60,7 +61,8 @@
  </div>
 </section>
 
-<main id="secs" class="tabs"></main>
+<div id="secs" class="tabs"></div>
+</main>
 
 <footer class="foot"><div class="wrap">
  <h2 id="brTitle">فروعنا</h2><ul class="br" id="br"></ul>
