@@ -1,7 +1,8 @@
 /* Shrimp Zone menu: turntable, offer details, tabs. All data is rendered as escaped text. */
 'use strict';
 {
-const D=window.SZ,$=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=window.SZ,$=s=>document.querySelector(s)||document.createElement('i'), /* a missing element never stops the page */
+RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={
  ar:{cover:"عروض الصواني",coverSub:"12 صنية بصورها الحقيقية. اختار صنية، ولفّها بصباعك وشوفها من كل ناحية.",cta:"اتفرج على العروض",price:"السعر",cur:"ج.م",kg:n=>`حوالي ${n} كيلو سي فود`,inside:"الصنية فيها",hint:"اسحب الصنية بصباعك عشان تلفّها",open:"شوف الصنية بالتفصيل",zoom:"قرّب على الأكل",off:n=>`خصم ${n}%`,service:"يضاف 12% خدمة داخل الصالة",vat:"الأسعار شاملة ضريبة القيمة المضافة",br:"فروعنا",lang:"EN",kgU:"ك",of:"من",offers:"العروض",serves:s=>`تكفي ${s} أفراد`,until:d=>`العرض لحد ${d}`,map:"افتح على الخريطة",
   leads:{mini:"صواني على قد فردين، معاها شرمب شوت وأرز.",trays:"كل الصواني معاها أرز صيادية.",tagines:"",rice:"",sand:""}},
