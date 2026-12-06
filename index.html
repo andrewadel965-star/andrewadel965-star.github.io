@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2C33">
+<title>Shrimp Zone Menu</title>
+<meta name="description" content="منيو شرمب زون: عروض الصواني بالصور الحقيقية، والمنيو كامل بالأسعار. Shrimp Zone seafood menu.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Shrimp Zone Menu">
+<meta property="og:description" content="عروض الصواني والمنيو كامل بالأسعار">
+<meta property="og:image" content="img/chef.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/readex-pro-arabic-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="img/chef.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="#cover" aria-label="Shrimp Zone"><img src="img/logo-round.webp" alt="Shrimp Zone" width="62" height="62"></a>
+  <div class="tools">
+   <a class="pill hot" href="tel:15911"><b class="num">15911</b></a>
+   <button class="pill" id="langBtn" type="button">EN</button>
+  </div>
+ </div>
+</header>
+
+<section class="cover" id="cover">
+ <img src="img/chef.jpg" alt="" width="1300" height="1279" fetchpriority="high">
+ <div class="wrap">
+  <h1 class="banner" id="coverTitle">عروض الصواني</h1>
+  <p id="coverSub">12 صنية بصورها الحقيقية. اختار صنية، ولفّها بصباعك وشوفها من كل ناحية.</p>
+  <a class="cta" href="#offers" id="coverCta">اتفرج على العروض</a>
+ </div>
+</section>
+
+<nav class="rail" aria-label="Menu sections"><div class="wrap" id="rail"></div></nav>
+
+<section class="show" id="offers" data-tab="offers">
+ <div class="wrap">
+  <div class="show-grid">
+   <div>
+    <div class="stage" id="stage" tabindex="0" aria-label="">
+     <div class="spot"></div><div class="waves a"></div><div class="waves b"></div><div class="floor"></div>
+     <div class="fly"></div>
+     
+     <button class="arr p" id="sPrev" type="button" aria-label="Previous tray"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <button class="arr n" id="sNext" type="button" aria-label="Next tray"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="hint" id="hint"></p>
+   </div>
+   <div class="info" id="info" aria-live="polite"></div>
+  </div>
+  <div class="strip" id="strip" role="tablist"></div>
+ </div>
+</section>
+
+<main id="secs" class="tabs"></main>
+
+<footer class="foot"><div class="wrap">
+ <h2 id="brTitle">فروعنا</h2><ul class="br" id="br"></ul>
+ <div class="fl">
+  <div class="soc"><a class="pill" href="https://www.facebook.com/SHRIMPZONE1" rel="noopener noreferrer">Facebook</a><a class="pill" href="https://www.instagram.com/shrimpzone1" rel="noopener noreferrer">Instagram</a><a class="pill" href="https://www.tiktok.com/@shrimpzone0" rel="noopener noreferrer">TikTok</a></div>
+  <p id="vat"></p>
+ </div>
+</div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dName">
+ <div class="ov-bar">
+  <button class="rb" id="dClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <div class="ov-nav">
+   <button class="rb" id="dPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path class="fl2" d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+   <span id="dCount" class="num"></span>
+   <button class="rb" id="dNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path class="fl2" d="M9 5l7 7-7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+  </div>
+ </div>
+ <div class="ov-body">
+  <div><div class="stage" id="dStage" tabindex="0"><div class="spot"></div><div class="floor"></div><div class="fly"></div></div><p class="hint" id="dHint"></p></div>
+  <div class="info" id="dInfo"></div>
+ </div>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Close-up"><button class="rb" id="zClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button><img id="zImg" alt=""></div>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+
+</body>
+</html>

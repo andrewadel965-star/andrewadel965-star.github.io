@@ -1,0 +1,121 @@
+/* Shrimp Zone menu: turntable, offer details, tabs. All data is rendered as escaped text. */
+'use strict';
+{
+const D=window.SZ,$=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T={
+ ar:{cover:"عروض الصواني",coverSub:"12 صنية بصورها الحقيقية. اختار صنية، ولفّها بصباعك وشوفها من كل ناحية.",cta:"اتفرج على العروض",price:"السعر",cur:"ج.م",kg:n=>`حوالي ${n} كيلو سي فود`,inside:"الصنية فيها",hint:"اسحب الصنية بصباعك عشان تلفّها",open:"شوف الصنية بالتفصيل",zoom:"قرّب على الأكل",off:n=>`خصم ${n}%`,service:"يضاف 12% خدمة داخل الصالة",vat:"الأسعار شاملة ضريبة القيمة المضافة",br:"فروعنا",lang:"EN",kgU:"ك",of:"من",offers:"العروض",
+  leads:{mini:"صواني على قد فردين، معاها شرمب شوت وأرز.",trays:"كل الصواني معاها أرز صيادية.",tagines:"",rice:"",sand:""}},
+ en:{cover:"Tray offers",coverSub:"12 trays, real photos. Pick one, then spin it with your finger and see it from every side.",cta:"See the offers",price:"Price",cur:"EGP",kg:n=>`About ${n} kg of seafood`,inside:"On this tray",hint:"Drag the tray to spin it",open:"Open this tray",zoom:"Get a close-up",off:n=>`${n}% off`,service:"12% service added for dine-in",vat:"Prices include VAT",br:"Our branches",lang:"ع",kgU:"kg",of:"of",offers:"Offers",
+  leads:{mini:"Trays for two, with a shrimp shot and rice.",trays:"Every tray comes with sayadeya rice."}}
+};
+let L='ar';try{L=localStorage.getItem('sz-lang')||'ar'}catch(e){}
+const t=()=>T[L],nm=o=>o[L],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=p=>p.toLocaleString('en-US');
+const FR={.25:'¼',.5:'½',.75:'¾'};
+const qty=(q,u)=>{if(!q)return'';if(u==='p')return'×'+q;const w=Math.floor(q),f=FR[+(q-w).toFixed(2)]||'';return(w?w:'')+f+' '+t().kgU};
+const kgOf=it=>it.x?it.x.reduce((s,c)=>s+(c[2]==='k'&&c[0]!=='ri'?c[1]:0),0):0;
+const OF=D.items.offers;
+
+/* ---------- the 3D tray ---------- */
+function trayHTML(it){
+ return `<div class="t3${it.shape==='rect'?' rect':''}"><img class="ph" src="${esc(it.th||it.img)}" data-full="${esc(it.img)}" alt="${esc(nm(it))}" draggable="false"></div>`;
+}
+function upgrade(root){root.querySelectorAll('img.ph[data-full]').forEach(im=>{if(im.src.endsWith(im.dataset.full))return;const n=new Image();n.onload=()=>{im.src=im.dataset.full};n.src=im.dataset.full})}
+function Stage(el,{onTap}={}){
+ const fly=el.querySelector('.fly');let rz=0,vz=RM?0:9,drag=null,seen=true,last=0;
+ const apply=()=>{const t3=fly.firstElementChild;if(t3)t3.style.setProperty('--rz',rz+'deg')};
+ const loop=ts=>{const dt=Math.min(50,ts-(last||ts));last=ts;if(!drag&&seen&&vz){rz+=vz*dt/1000;apply()}requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(el);
+ const ang=e=>{const r=fly.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,a:ang(e),rz,m:false}});
+ el.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!drag.m&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.m=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}}
+  if(drag.m){let d=ang(e)-drag.a;rz=drag.rz+d;apply()}});
+ const up=()=>{if(drag&&!drag.m&&onTap)onTap();drag=null;el.classList.remove('drag')};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{drag=null;el.classList.remove('drag')});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'&&onTap)onTap()});
+ return{
+  set(it,dir=0){
+   const rect=it.shape==='rect';el.style.setProperty('--mw',rect?'100%':'84%');el.style.setProperty('--far',it.ra||1);
+   const put=()=>{fly.innerHTML=trayHTML(it);fly.firstElementChild.style.setProperty('--ar',it.ra||1);upgrade(fly);if(rect)rz=0;vz=RM||rect?0:9;apply()};
+   if(RM||!dir||!fly.firstElementChild){put();return}
+   const s=document.dir==='rtl'?-dir:dir;
+   fly.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${-s*45}%),-50%) scale(.7)`,opacity:0}],{duration:220,easing:'ease-in'}).onfinish=()=>{
+    put();fly.animate([{transform:`translate(calc(-50% + ${s*45}%),-50%) scale(.7) rotate(${-dir*90}deg)`,opacity:0},{transform:'translate(-50%,-50%)',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.85,.25,1.1)'})};
+  }
+ };
+}
+/* ---------- info blocks ---------- */
+const stamp=p=>`<div class="stamp"><small>${t().price}</small><b class="num">${money(p)}</b><i>${t().cur}</i></div>`;
+function chips(it){return `<ul class="chips">${it.x.map(x=>{const g=D.ing[x[0]];const q=qty(x[1],x[2]);
+ return `<li>${g.ph?`<img src="${esc(g.ph)}" alt="" loading="lazy">`:`<span class="q">${esc(q||'+')}</span>`}<span>${g.ph&&q?`<b class="num">${esc(q)}</b>`:''}<span>${esc(g[L])}</span>${x[3]?`<small>${esc(L==='ar'?x[3]:x[4])}</small>`:''}</span></li>`}).join('')}</ul>`}
+function infoHTML(it,full){
+ const k=kgOf(it);
+ return `<h2 class="banner" ${full?'id="dName"':''}>${esc(nm(it))}</h2>
+ <div class="row1"><div class="meta">${k?t().kg(+k.toFixed(2)):''}${it.off?`<span class="tag">${t().off(it.off)}</span>`:''}<br>${t().service}</div>${stamp(it.p)}</div>
+ ${chips(it)}
+ <div class="btns">${full?`<button class="btn" type="button" data-zoom>${t().zoom}</button>`:`<button class="btn" type="button" data-open>${t().open}</button>`}</div>`;
+}
+
+/* ---------- turntable ---------- */
+let ti=Math.max(0,OF.findIndex(x=>x.en==='Ahl El Kuwait tray'));
+const st=Stage($('#stage'),{onTap:()=>openD(ti)});
+function showOffer(i,dir){ti=(i+OF.length)%OF.length;st.set(OF[ti],dir);$('#info').innerHTML=infoHTML(OF[ti],false);
+ $('#stage').setAttribute('aria-label',nm(OF[ti]));
+ document.querySelectorAll('#strip button').forEach((b,j)=>{b.setAttribute('aria-current',j===ti);if(j===ti){const s=$('#strip');s.scrollTo({left:b.offsetLeft-s.clientWidth/2+b.clientWidth/2,behavior:RM?'auto':'smooth'})}});}
+$('#sPrev').addEventListener('click',()=>showOffer(ti-1,-1));$('#sNext').addEventListener('click',()=>showOffer(ti+1,1));
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const j=+b.dataset.i;if(j!==ti)showOffer(j,j>ti?1:-1)}});
+$('#info').addEventListener('click',e=>{if(e.target.closest('[data-open]'))openD(ti)});
+
+/* ---------- detail ---------- */
+const ov=$('#ov'),ds=Stage($('#dStage'));let di=null,lastF=null;
+function fillD(dir){const it=OF[di];ds.set(it,dir);$('#dInfo').innerHTML=infoHTML(it,true);$('#dCount').textContent=`${di+1} ${t().of} ${OF.length}`;$('#dHint').textContent=t().hint}
+function openD(i){lastF=document.activeElement;di=i;ov.classList.add('open');document.body.style.overflow='hidden';ov.scrollTop=0;fillD(0);
+ if(!RM)ov.animate([{opacity:0},{opacity:1}],{duration:220});$('#dClose').focus({preventScroll:true})}
+function closeD(){const done=()=>{ov.classList.remove('open');document.body.style.overflow='';di=null;if(lastF)lastF.focus({preventScroll:true})};if(RM)return done();ov.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=done}
+const stepD=d=>{di=(di+d+OF.length)%OF.length;fillD(d)};
+$('#dClose').addEventListener('click',closeD);$('#dPrev').addEventListener('click',()=>stepD(-1));$('#dNext').addEventListener('click',()=>stepD(1));
+let tx=null;$('#dInfo').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#dInfo').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)stepD((dx<0?1:-1)*(document.dir==='rtl'?-1:1))});
+const zm=$('#zoom');
+$('#dInfo').addEventListener('click',e=>{if(!e.target.closest('[data-zoom]'))return;const it=OF[di];$('#zImg').src=it.img;$('#zImg').alt=nm(it);zm.classList.toggle('rect',it.shape==='rect');zm.classList.add('open');
+ const c=()=>{zm.scrollLeft=(zm.scrollWidth-zm.clientWidth)/2*(document.dir==='rtl'?-1:1);zm.scrollTop=(zm.scrollHeight-zm.clientHeight)/2};$('#zImg').complete?c():$('#zImg').onload=c;$('#zClose').focus()});
+$('#zClose').addEventListener('click',()=>zm.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(zm.classList.contains('open')){if(e.key==='Escape')zm.classList.remove('open');return}
+ if(di==null)return;if(e.key==='Escape')closeD();const r=document.dir==='rtl';if(e.key==='ArrowLeft')stepD(r?1:-1);if(e.key==='ArrowRight')stepD(r?-1:1)});
+
+/* ---------- printed menu ---------- */
+function section(c){
+ const its=D.items[c.id]||[];let body='';
+ if(c.kind==='tray')body=`<div class="panel cols">${its.map(it=>`<div class="it${it.img?' ph':''}">${it.img?`<img src="${esc(it.th||it.img)}" alt="" loading="lazy">`:''}<h3>${esc(nm(it))}</h3><span class="pr num">${money(it.p)}</span><p>${it.x.filter(x=>x[0]!=='ri').map(x=>`${x[1]?`<b class="num">${esc(qty(x[1],x[2]))}</b> `:''}${esc(D.ing[x[0]][L])}`).join('، ')}</p></div>`).join('')}</div>`;
+ else if(c.kind==='dish')body=`<div class="panel cols">${its.map(it=>`<div class="it${it.img?' ph':''}">${it.img?`<img src="${esc(it.img)}" alt="" loading="lazy">`:''}<h3>${esc(nm(it))}</h3><span class="pr num">${money(it.p)}</span>${it.d?`<p>${esc(it.d[L==='ar'?0:1])}</p>`:''}</div>`).join('')}</div>`;
+ else if(c.kind==='dual')body=`<div class="panel dual"><div class="it hd"><span></span><span>${c.cols[0][L==='ar'?0:1]}</span><span>${c.cols[1][L==='ar'?0:1]}</span></div>${its.map(it=>`<div class="it"><h3>${esc(nm(it))}</h3>${it.p.length===1?`<span></span><span class="pr num">${it.p[0]}</span>`:`<span class="pr num">${it.p[0]}</span><span class="pr num">${it.p[1]}</span>`}</div>`).join('')}</div>`;
+ else body=`<div class="panel list cols">${its.map(it=>`<div class="it"><h3>${esc(nm(it))}</h3><span class="pr num">${it.p}</span></div>`).join('')}</div>`;
+ const lead=(t().leads||{})[c.id];
+ return `<section class="sec" id="${c.id}" data-tab="${c.id}" hidden><div class="wrap"><h2 class="banner">${esc(nm(c))}</h2>${lead?`<p class="lead">${lead}</p>`:'<div class="gap"></div>'}${body}</div></section>`;
+}
+
+function render(){
+ const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';
+ $('#langBtn').textContent=t().lang;$('#coverTitle').textContent=t().cover;$('#coverSub').textContent=t().coverSub;$('#coverCta').textContent=t().cta;
+ $('#hint').textContent=t().hint;$('#brTitle').textContent=t().br;$('#vat').textContent=t().vat;
+ $('#rail').innerHTML=`<a href="#offers" data-r="offers">${esc(t().offers)}</a>`+D.cats.filter(c=>c.id!=='offers').map(c=>`<a href="#${c.id}" data-r="${c.id}">${esc(nm(c))}</a>`).join('');
+ $('#strip').innerHTML=OF.map((it,i)=>`<button type="button" role="tab" data-i="${i}"><img src="${esc(it.th)}" alt="" loading="lazy"><span>${esc(nm(it).replace(/^صينية /,'').replace(/ tray$/,''))}</span><b class="num">${money(it.p)}</b></button>`).join('');
+ $('#secs').innerHTML=D.cats.filter(c=>c.id!=='offers').map(section).join('');
+ $('#br').innerHTML=D.branches.map(b=>`<li><b>${esc(L==='ar'?b[0]:b[1])}</b><span>${esc(L==='ar'?b[2]:b[3])}</span></li>`).join('');
+ showOffer(ti,0);if(di!=null)fillD(0);setTab(tab,false);
+}
+$('#langBtn').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('sz-lang',L)}catch(e){}render()});
+
+let tab='offers';
+function setTab(id,scroll){if(!document.querySelector(`[data-tab="${id}"]`))id='offers';tab=id;
+ document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==id);
+ document.querySelectorAll('#rail a').forEach(a=>{const on=a.dataset.r===id;a.classList.toggle('on',on);a.setAttribute('aria-current',on?'page':'false')});
+ const a=document.querySelector(`#rail a[data-r="${id}"]`),r=$('#rail');if(a)r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.clientWidth/2,behavior:RM?'auto':'smooth'});
+ if(scroll){const rail=$('.rail');rail.style.position='static';const y=rail.getBoundingClientRect().top+scrollY-$('#top').offsetHeight;rail.style.position='';scrollTo({top:y,behavior:RM?'auto':'smooth'})}}
+$('#rail').addEventListener('click',e=>{const a=e.target.closest('a[data-r]');if(!a)return;e.preventDefault();setTab(a.dataset.r,true)});
+$('#coverCta').addEventListener('click',e=>{e.preventDefault();setTab('offers',true)});
+const topEl=$('#top');const onS=()=>topEl.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+render();
+}
