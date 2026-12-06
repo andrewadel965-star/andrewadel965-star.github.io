@@ -1,6 +1,6 @@
 /* Shrimp Zone menu styles */
 /* VOICE occasion: a seafood feast, appetite first; the photos are loud, the type is disciplined
-   IDEA the printed offer flyer: smoky teal studio, a spotlight, an orange scalloped name banner, a dark price stamp, orange zigzag waves
+   IDEA the printed offer flyer: smoky teal studio, a spotlight, an orange sticker label for names, a dark price stamp, orange zigzag waves
    PICTURE the real trays, cut out and seen from above, slowly turning on a spotlight; spin them with a finger
    COLOUR smoke #0B2C33 / #103E46, teal light #39B7B4, banner orange #E2461C, price yellow #FFC72C, white
    TYPE Baloo Bhaijaan 2 800 (rounded and heavy like the wordmark) + Readex Pro, both scripts
@@ -16,9 +16,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 img{max-width:100%}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.banner{display:inline-block;background:var(--or);color:#fff;font-family:var(--disp);font-weight:800;line-height:1.1;padding:.32em .9em .38em;--s:7px;
- -webkit-mask:radial-gradient(var(--s) at 50% 0,#0000 97%,#000) 50% 0/calc(var(--s)*2.2) 51% repeat-x,radial-gradient(var(--s) at 50% 100%,#0000 97%,#000) 50% 100%/calc(var(--s)*2.2) 51% repeat-x;
- mask:radial-gradient(var(--s) at 50% 0,#0000 97%,#000) 50% 0/calc(var(--s)*2.2) 51% repeat-x,radial-gradient(var(--s) at 50% 100%,#0000 97%,#000) 50% 100%/calc(var(--s)*2.2) 51% repeat-x}
+.banner{display:inline-block;background:var(--or);color:#fff;font-family:var(--disp);font-weight:800;line-height:1.1;padding:.22em .7em .3em;border-radius:16px;box-shadow:0 6px 0 #8F2A0C,0 14px 24px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+[dir=ltr] .banner{transform:rotate(1.5deg)}
 .stamp{flex:none;display:grid;place-items:center;align-content:center;width:96px;height:96px;border-radius:50%;background:#0C1C23;border:3px solid rgba(255,255,255,.16);text-align:center;line-height:1}
 .stamp small{font-size:13px;color:#fff;margin-bottom:4px}
 .stamp b{font:800 26px var(--disp);color:#fff}
@@ -37,7 +36,7 @@ img{max-width:100%}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,36,.55) 0,transparent 22%,transparent 50%,var(--bg) 100%)}
 @media(min-width:900px){.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to left,rgba(8,30,36,.8),transparent 45%)}[dir=ltr] .cover::before{background:linear-gradient(to right,rgba(8,30,36,.8),transparent 45%)}}
 .cover .wrap{position:relative;z-index:1;width:100%;padding-bottom:20px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.cover h1{font-size:clamp(34px,8.5vw,64px);--s:9px}
+.cover h1{font-size:clamp(34px,8.5vw,64px)}
 .cover p{margin:12px 0 18px;font-size:18px;max-width:30ch;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .cta{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--y);color:#10262B;font:800 19px var(--disp);text-decoration:none}
 @media(min-width:900px){.cover{min-height:min(88vh,820px)}.cover>img{object-position:50% 35%}.cover .wrap{padding-bottom:56px}}
@@ -65,7 +64,7 @@ img{max-width:100%}
 .arr.p{inset-inline-start:0}.arr.n{inset-inline-end:0}
 [dir=rtl] .arr svg{transform:scaleX(-1)}
 .hint{display:flex;justify-content:center;gap:8px;align-items:center;color:var(--soft);font-size:14px;margin:-6px 0 8px}
-.info h2{font-size:clamp(26px,6.4vw,40px);--s:7px}
+.info h2{font-size:clamp(26px,6.4vw,40px);margin-bottom:6px}
 .info .row1{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}
 .info .meta{color:var(--soft);font-size:15px;margin-top:10px}
 .tag{display:inline-block;background:var(--y);color:#10262B;font:800 16px var(--disp);padding:4px 12px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
