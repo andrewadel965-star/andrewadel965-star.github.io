@@ -143,3 +143,6 @@ img{max-width:100%}
 .until{display:block;margin-top:6px;color:#fff;font-size:14px}
 .br .hrs{display:block;margin-top:4px;color:#fff}
 .br a{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;color:var(--y);font-weight:600;text-decoration:none}
+.show.in{padding-block:0 6px}
+.sec{overflow-x:clip}
+.rest-h{font:800 22px var(--disp);margin:28px 0 12px;color:#fff}
