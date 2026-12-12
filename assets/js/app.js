@@ -117,7 +117,7 @@ function render(){
  $('#brTitle').textContent=t().br;$('#vat').textContent=t().vat;
  $('#rail').innerHTML=`<a href="#offers" data-r="offers">${esc(t().offers)}</a>`+D.cats.filter(c=>c.id!=='offers').map(c=>`<a href="#${c.id}" data-r="${c.id}">${esc(nm(c))}</a>`).join('');
  $('#secs').innerHTML=D.cats.filter(c=>c.id!=='offers').map(section).join('');
- $('#br').innerHTML=D.branches.map(b=>`<li><b>${esc(L==='ar'?b[0]:b[1])}</b><span>${esc(L==='ar'?b[2]:b[3])}</span>${b[4]?`<span class="hrs">${esc(L==='ar'?b[4]:(b[5]||b[4]))}</span>`:''}${/^https:\/\/(maps\.app\.goo\.gl|www\.google\.com\/maps|goo\.gl\/maps)\//.test(b[6]||'')?`<a href="${esc(b[6])}" rel="noopener noreferrer">${t().map}</a>`:''}</li>`).join('');
+ $('#br').innerHTML=D.branches.map(b=>`<li${b[6]?' class="has-map"':''}><b>${esc(L==='ar'?b[0]:b[1])}</b><span>${esc(L==='ar'?b[2]:b[3])}</span>${b[4]?`<span class="hrs">${esc(L==='ar'?b[4]:(b[5]||b[4]))}</span>`:''}${/^https:\/\/(maps\.app\.goo\.gl|www\.google\.com\/maps|goo\.gl\/maps)\//.test(b[6]||'')?`<a href="${esc(b[6])}" target="_blank" rel="noopener noreferrer" aria-label="${esc((L==='ar'?b[0]:b[1])+' – '+t().map)}"></a>`:''}</li>`).join('');
  Show($('#offers'),OF,'offers');
  document.querySelectorAll('[data-show]').forEach(el=>{const id=el.dataset.show;Show(el,(D.items[id]||[]).filter(i=>i.img),id)});
  document.querySelectorAll('.arr[data-l]').forEach(b=>b.setAttribute('aria-label',t()[b.dataset.l]));

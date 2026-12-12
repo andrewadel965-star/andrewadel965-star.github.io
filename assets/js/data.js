@@ -49,8 +49,11 @@ cats: [
 ],
 items: {
 offers: [
+ {ar:"ميني صينية نونو الشتوية",en:"Mini Nono winter tray",p:890,img:"img/t-nono-winter.webp",th:"img/s-nono-winter.webp",ra:1.008,bowls:[],x:[["ht",3,"p"],["bf",3,"p"],["gr",3,"p"],["fl",3,"p"],["mu",2,"p"]]},
  {ar:"صينية الموف أون",en:"Move On tray",p:2150,img:"img/t-move-on.webp",ra:0.912,th:"img/s-move-on.webp",bowls:[],x:[["fl",2,"p"],["lb",1,"p"],["mu",2,"p"],["ht",2,"p"],["tw",1,"p","ميني","mini"],["bf",2,"p"],["gr",2,"p"],["ss",1,"p"]]},
+ {ar:"صينية رجعت الشتوية",en:"Winter's Back tray",p:2195,img:"img/t-winter-back.webp",th:"img/s-winter-back.webp",ra:0.974,bowls:[],x:[["ht",.25,"k"],["bf",.25,"k"],["gr",.25,"k"],["fl",.25,"k"],["tw",1,"p"]]},
  {ar:"صينية صوت الخرمشة",en:"Crunch Sound tray",p:2450,img:"img/t-sot-el-kharmasha.webp",ra:0.988,th:"img/s-sot-el-kharmasha.webp",bowls:[[0.4675, 0.488, 0.18]],x:[["fl",.25,"k"],["bf",.25,"k"],["cb",.25,"k"],["ht",.25,"k"],["dy",.25,"k"],["tw",1,"p"]]},
+ {ar:"صينية كوليسترول في ديسمبر",en:"Cholesterol in December tray",p:4500,img:"img/t-chol-december.webp",th:"img/s-chol-december.webp",ra:1.054,bowls:[],x:[["lb",1,"p"],["ht",.25,"k"],["bf",.25,"k"],["gr",.25,"k"],["fl",.5,"k"],["mu",.25,"k"],["cb",.5,"k"],["tw",1,"p"]]},
  {ar:"صينية كوليسترول في السما",en:"Cholesterol in the Sky tray",p:4950,img:"img/t-crosterol.webp",th:"img/s-crosterol.webp",ra:1.056,bowls:[[0.5238, 0.476, 0.172]],x:[["fl",.5,"k"],["bf",.5,"k"],["cb",.5,"k"],["gr",.5,"k"],["mu",.25,"k"],["ht",.25,"k"],["ro",.25,"k"],["tw",1,"p"]]},
  {ar:"صينية الطعم بتاع زمان",en:"Old-school flavour tray",p:7950,img:"img/t-zaman.webp",ra:1.040,th:"img/s-zaman.webp",bowls:[[0.507, 0.457, 0.135]],x:[["lb",2,"p"],["fl",.5,"k"],["cb",.5,"k"],["bf",.5,"k"],["gr",.5,"k"],["mu",.25,"k"],["ro",.25,"k"],["ht",.25,"k"],["fr",.25,"k"],["tw",1,"p"]]},
  {ar:"صينية قاع الهامور",en:"Grouper's Deep tray",p:8500,img:"img/t-hamour.webp",ra:1.024,th:"img/s-hamour.webp",bowls:[[0.443, 0.45, 0.137]],x:[["lb",2,"p"],["fl",.5,"k"],["cb",.5,"k"],["mu",.5,"k"],["ht",.5,"k"],["bf",.5,"k"],["gr",.5,"k"],["fr",.5,"k"],["tw",1,"p"]]},
@@ -169,11 +172,11 @@ drinks: [
 ]
 },
 branches: [
- ["شيراتون","Sheraton","مول سكاي لاين، شارع المشير أحمد إسماعيل","Skyline Mall, El Moshir Ahmed Ismail St."],
- ["مدينة نصر","Nasr City","19 ش عباس العقاد، أمام الحديقة الدولية","19 Abbas El Akkad St., opposite the International Garden"],
- ["التجمع","New Cairo","مجمع شل أوت، مدخل الرحاب (ميدان الأسود)","Shell Out complex, El Rehab entrance (Lions Sq.)"],
+ ["شيراتون","Sheraton","مول سكاي لاين، شارع المشير أحمد إسماعيل","Skyline Mall, El Moshir Ahmed Ismail St.","","","https://maps.app.goo.gl/JoqAcUi2xXJ22Wwv6"],
+ ["مدينة نصر","Nasr City","19 ش عباس العقاد، أمام الحديقة الدولية","19 Abbas El Akkad St., opposite the International Garden","","","https://maps.app.goo.gl/NnmXaj9EL8v5AP7u9"],
+ ["التجمع","New Cairo","مجمع شل أوت، مدخل الرحاب (ميدان الأسود)","Shell Out complex, El Rehab entrance (Lions Sq.)","","","https://maps.app.goo.gl/H9XVZdThxKoK3nBP9"],
  ["زايد","Zayed","شل أوت، محور 26 يوليو، أمام أركان","Shell Out, 26 July Axis, opposite Arkan"],
- ["الساحل 1","North Coast 1","Marina 5، أمام فندق روتانا، لسان الوزراء","Marina 5, opposite Rotana hotel, Lesan El Wozaraa"],
- ["الساحل 2","North Coast 2","أمواج، مول سكاي كورت، بجوار واحة خطاب","Amwaj, Sky Court Mall, next to Wahet Khattab"]
+ ["الساحل 1","North Coast 1","Marina 5، أمام فندق روتانا، لسان الوزراء","Marina 5, opposite Rotana hotel, Lesan El Wozaraa","","","https://maps.app.goo.gl/NV4FEsVXRAtpE22V8"],
+ ["الساحل 2","North Coast 2","أمواج، مول سكاي كورت، بجوار واحة خطاب","Amwaj, Sky Court Mall, next to Wahet Khattab","","","https://maps.app.goo.gl/eB2qgw7q1VsCe2au6"]
 ]
 };

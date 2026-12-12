@@ -146,3 +146,10 @@ img{max-width:100%}
 .show.in{padding-block:0 6px}
 .sec{overflow-x:clip}
 .rest-h{font:800 22px var(--disp);margin:28px 0 12px;color:#fff}
+
+.br li.has-map{position:relative;transition:background .15s,border-color .15s}
+.br li.has-map a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.br li.has-map:hover,.br li.has-map:active{background:rgba(255,255,255,.09);border-color:var(--y)}
+.br li.has-map a:focus-visible{outline:none}
+.br li.has-map:focus-within{outline:3px solid var(--y);outline-offset:2px}
+.br li.has-map a{display:block;min-height:0;margin:0}
