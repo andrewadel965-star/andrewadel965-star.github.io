@@ -22,12 +22,12 @@ const dateTxt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return new Date(+m
 
 /* ---------- the 3D tray ---------- */
 function trayHTML(it){
- return `<div class="t3${it.shape==='rect'?' rect':''}"><img class="ph" src="${esc(it.th||it.img)}" data-full="${esc(it.img)}" alt="${esc(nm(it))}" draggable="false"></div>`;
+ return `<div class="t3${it.shape==='rect'?' rect':''}${it.shape==='photo'?' photo':''}"><img class="ph" src="${esc(it.th||it.img)}" data-full="${esc(it.img)}" alt="${esc(nm(it))}" draggable="false"></div>`;
 }
 function upgrade(root){if(root.closest&&root.closest('[hidden]'))return; /* full photos load only when their section is open */
  root.querySelectorAll('img.ph[data-full]').forEach(im=>{if(im.src.endsWith(im.dataset.full))return;const n=new Image();n.onload=()=>{im.src=im.dataset.full};n.src=im.dataset.full})}
 function Stage(el,{onTap}={}){
- const fly=el.querySelector('.fly');let rz=0,vz=RM?0:9,drag=null,seen=true,last=0;
+ const fly=el.querySelector('.fly');let rz=0,vz=RM?0:9,drag=null,seen=true,last=0,fixed=false;
  const apply=()=>{const t3=fly.firstElementChild;if(t3)t3.style.setProperty('--rz',rz+'deg')};
  const loop=ts=>{if(!el.isConnected)return;const dt=Math.min(50,ts-(last||ts));last=ts;if(!drag&&seen&&vz){rz+=vz*dt/1000;apply()}requestAnimationFrame(loop)};
  requestAnimationFrame(loop);
@@ -36,14 +36,14 @@ function Stage(el,{onTap}={}){
  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,a:ang(e),rz,m:false}});
  el.addEventListener('pointermove',e=>{if(!drag)return;
   if(!drag.m&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.m=true;el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}}
-  if(drag.m){let d=ang(e)-drag.a;rz=drag.rz+d;apply()}});
+  if(drag.m&&!fixed){let d=ang(e)-drag.a;rz=drag.rz+d;apply()}});
  const up=()=>{if(drag&&!drag.m&&onTap)onTap();drag=null;el.classList.remove('drag')};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{drag=null;el.classList.remove('drag')});
  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&onTap)onTap()});
  return{
   set(it,dir=0){
-   const rect=it.shape==='rect';el.style.setProperty('--mw',rect?'100%':'84%');el.style.setProperty('--far',it.ra||1);
-   const put=()=>{fly.innerHTML=trayHTML(it);fly.firstElementChild.style.setProperty('--ar',it.ra||1);upgrade(fly);if(rect)rz=0;vz=RM||rect?0:9;apply()};
+   const rect=it.shape==='rect';fixed=rect||it.shape==='photo';el.style.setProperty('--mw',rect?'100%':'84%');el.style.setProperty('--far',it.ra||1);
+   const put=()=>{fly.innerHTML=trayHTML(it);fly.firstElementChild.style.setProperty('--ar',it.ra||1);upgrade(fly);if(fixed)rz=0;vz=RM||fixed?0:9;apply()};
    if(RM||!dir||!fly.firstElementChild){put();return}
    const s=document.dir==='rtl'?-dir:dir;
    fly.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${-s*45}%),-50%) scale(.7)`,opacity:0}],{duration:220,easing:'ease-in'}).onfinish=()=>{
@@ -93,20 +93,31 @@ $('#dClose').addEventListener('click',closeD);$('#dPrev').addEventListener('clic
 let tx=null;$('#dInfo').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 $('#dInfo').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)stepD((dx<0?1:-1)*(document.dir==='rtl'?-1:1))});
 const zm=$('#zoom');
-$('#dInfo').addEventListener('click',e=>{if(!e.target.closest('[data-zoom]'))return;const it=dList[di];$('#zImg').src=it.img;$('#zImg').alt=nm(it);zm.classList.toggle('rect',it.shape==='rect');zm.classList.add('open');
- const c=()=>{zm.scrollLeft=(zm.scrollWidth-zm.clientWidth)/2*(document.dir==='rtl'?-1:1);zm.scrollTop=(zm.scrollHeight-zm.clientHeight)/2};$('#zImg').complete?c():$('#zImg').onload=c;$('#zClose').focus()});
-$('#zClose').addEventListener('click',()=>zm.classList.remove('open'));
-document.addEventListener('keydown',e=>{if(zm.classList.contains('open')){if(e.key==='Escape')zm.classList.remove('open');return}
+let zBack=null;
+function openZ(it,fit,from){zBack=from||document.activeElement;const im=$('#zImg');im.onload=null;im.src=it.img;im.alt=nm(it);$('#zCap').textContent=fit?`${nm(it)} · ${money(it.p)} ${t().cur}`:'';
+ zm.classList.toggle('rect',it.shape==='rect');zm.classList.toggle('fit',!!fit);zm.classList.add('open');
+ if(!fit){const c=()=>{zm.scrollLeft=(zm.scrollWidth-zm.clientWidth)/2*(document.dir==='rtl'?-1:1);zm.scrollTop=(zm.scrollHeight-zm.clientHeight)/2};im.complete?c():im.onload=c}
+ $('#zClose').focus()}
+function closeZ(){zm.classList.remove('open','fit');if(zBack&&zBack.isConnected)zBack.focus();zBack=null}
+$('#dInfo').addEventListener('click',e=>{if(!e.target.closest('[data-zoom]'))return;openZ(dList[di],false)});
+$('#secs').addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;const c=b.closest('[data-c]').dataset.c;const it=(D.items[c]||[]).filter(i=>i.img)[+b.dataset.pz];if(it)openZ(it,true,b)});
+$('#zClose').addEventListener('click',closeZ);
+zm.addEventListener('click',e=>{if(zm.classList.contains('fit')&&e.target===zm)closeZ()});
+document.addEventListener('keydown',e=>{if(zm.classList.contains('open')){if(e.key==='Escape')closeZ();return}
  if(di==null)return;if(e.key==='Escape')closeD();const r=document.dir==='rtl';if(e.key==='ArrowLeft')stepD(r?1:-1);if(e.key==='ArrowRight')stepD(r?-1:1)});
 
 /* ---------- printed menu ---------- */
 function section(c){
  const its=D.items[c.id]||[];let body='';
  const trayList=arr=>`<div class="panel cols">${arr.map(it=>`<div class="it${it.img?' ph':''}">${it.img?`<img src="${esc(it.th||it.img)}" alt="" loading="lazy">`:''}<h3>${esc(nm(it))}</h3><span class="pr num">${money(it.p)}</span><p>${it.x.filter(x=>x[0]!=='ri').map(x=>`${x[1]?`<b class="num">${esc(qty(x[1],x[2]))}</b> `:''}${esc(D.ing[x[0]][L])}`).join('، ')}</p></div>`).join('')}</div>`;
+ const pgrid=arr=>`<div class="pg" data-c="${c.id}">${arr.map((it,j)=>`<button type="button" class="pc" data-pz="${j}"><img src="${esc(it.th||it.img)}" alt="" loading="lazy" width="420" height="420"><span class="pn">${esc(nm(it))}</span>${it.d?`<span class="pd">${esc(it.d[L==='ar'?0:1])}</span>`:''}<b class="pr num">${money(it.p)}</b></button>`).join('')}</div>`;
+ const withPh=(rest)=>{const ph=its.filter(i=>i.img);if(!ph.length)return null;const r=its.filter(i=>!i.img);return pgrid(ph)+(r.length?`<h3 class="rest-h">${esc(t().more(nm(c)))}</h3>`+rest(r):'')};
+ const dishP=arr=>`<div class="panel cols">${arr.map(it=>`<div class="it"><h3>${esc(nm(it))}</h3><span class="pr num">${money(it.p)}</span>${it.d?`<p>${esc(it.d[L==='ar'?0:1])}</p>`:''}</div>`).join('')}</div>`;
+ const listP=arr=>`<div class="panel list cols">${arr.map(it=>`<div class="it"><h3>${esc(nm(it))}</h3><span class="pr num">${it.p}</span></div>`).join('')}</div>`;
  if(c.kind==='tray'){const ph=its.filter(i=>i.img),rest=its.filter(i=>!i.img);body=ph.length?showHTML(c.id)+(rest.length?`<h3 class="rest-h">${esc(t().more(nm(c)))}</h3>`+trayList(rest):''):trayList(its)}
- else if(c.kind==='dish')body=`<div class="panel cols">${its.map(it=>`<div class="it${it.img?' ph':''}">${it.img?`<img src="${esc(it.img)}" alt="" loading="lazy">`:''}<h3>${esc(nm(it))}</h3><span class="pr num">${money(it.p)}</span>${it.d?`<p>${esc(it.d[L==='ar'?0:1])}</p>`:''}</div>`).join('')}</div>`;
+ else if(c.kind==='dish')body=withPh(r=>dishP(r))||dishP(its);
  else if(c.kind==='dual')body=`<div class="panel dual"><div class="it hd"><span></span><span>${c.cols[0][L==='ar'?0:1]}</span><span>${c.cols[1][L==='ar'?0:1]}</span></div>${its.map(it=>`<div class="it"><h3>${esc(nm(it))}</h3>${it.p.length===1?`<span></span><span class="pr num">${it.p[0]}</span>`:`<span class="pr num">${it.p[0]}</span><span class="pr num">${it.p[1]}</span>`}</div>`).join('')}</div>`;
- else body=`<div class="panel list cols">${its.map(it=>`<div class="it"><h3>${esc(nm(it))}</h3><span class="pr num">${it.p}</span></div>`).join('')}</div>`;
+ else body=withPh(listP)||listP(its);
  const lead=(t().leads||{})[c.id];
  return `<section class="sec" id="${c.id}" data-tab="${c.id}" hidden><div class="wrap"><h2 class="banner">${esc(nm(c))}</h2>${lead?`<p class="lead">${lead}</p>`:'<div class="gap"></div>'}${body}</div></section>`;
 }
