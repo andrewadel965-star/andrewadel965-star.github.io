@@ -80,7 +80,7 @@ trays: [
  {ar:"صينية شرمباوي",en:"Shrimbawy tray",p:3950,img:"img/t-shrimpawy.webp",th:"img/s-shrimpawy.webp",ra:0.989,x:[["bf",.5,"k"],["gr",.5,"k"],["ht",.5,"k"],["fts",.5,"k"],["mu",.5,"k"],["ri",0,""]]},
  {ar:"صينية هاني فود",en:"Hany Food tray",p:4500,img:"img/t-hany-food.webp",th:"img/s-hany-food.webp",ra:0.994,x:[["lb",2,"p"],["bf",.5,"k"],["dy",.25,"k"],["ht",.25,"k"],["ri",0,""]]},
  {ar:"المزاج العالي",en:"El Mazag El Aaly",p:4750,img:"img/t-mazag-aly.webp",th:"img/s-mazag-aly.webp",ra:0.99,x:[["lb",2,"p"],["ca",.5,"k"],["sq",.25,"k"],["bf",.25,"k"],["fl",.25,"k"],["gr",.25,"k"],["mu",.25,"k"],["ri",0,""]]},
- {ar:"صينية زلزال",en:"Zelzal tray",p:5150,x:[["lb",2,"p"],["gr",.5,"k"],["bf",.5,"k"],["mu",.25,"k"],["ht",.25,"k"],["fl",.25,"k"],["cb",.25,"k"],["ri",0,""]]},
+ {ar:"صينية زلزال",en:"Zelzal tray",p:5150,img:"img/t-zelzal.webp",th:"img/s-zelzal.webp",ra:1.013,x:[["lb",2,"p"],["gr",.5,"k"],["bf",.5,"k"],["mu",.25,"k"],["ht",.25,"k"],["fl",.25,"k"],["cb",.25,"k"],["ri",0,""]]},
  {ar:"صينية مزاجنجي",en:"Mazagangy tray",p:5450,img:"img/t-mazagangy.webp",th:"img/s-mazagangy.webp",ra:1.011,x:[["ht",.5,"k"],["bf",.5,"k"],["gr",.5,"k"],["fr",.5,"k"],["fl",.5,"k"],["mu",.5,"k"],["ri",0,""]]},
  {ar:"تورتة الفورسيزون",en:"Four Seasons cake",p:6950,img:"img/t-four-seasons.webp",th:"img/s-four-seasons.webp",ra:0.996,x:[["fl",1,"k"],["cb",1,"k"],["bf",.5,"k"],["gr",.5,"k"],["ht",.5,"k"],["fr",.5,"k"],["mu",.5,"k"],["ri",0,""]]},
  {ar:"صينية عم المجال",en:"Am El Magal tray",p:9495,img:"img/t-am-elmagal.webp",th:"img/s-am-elmagal.webp",ra:0.999,x:[["bf",1,"k"],["gr",1,"k"],["ht",1,"k"],["fl",1,"k"],["bt",.5,"k"],["dy",.5,"k"],["mu",.5,"k"],["ri",0,""]]},
